@@ -167,4 +167,5 @@ for (const [txt, tot, u3] of [['1x USB-C, 2x USB-A 3.0, 2x USB 2.0', '5', '2'], 
   t('portas USB: ' + txt, () => { cola('Computador Core i5-12400 SSD 256GB ' + txt); assert.equal(fake('c_usb').value, tot); assert.equal(fake('c_usb3').value, u3); });
 t('1 porta no singular', () => assert.match(confTipo('desktop', {usb: '1'}), /USB: 1 porta \(/));
 t('texto sobre vermelho legível no modo escuro', () => { assert.match(html, /--on-red:light-dark\(#fff,#10191e\)/); assert.match(html, /\.tab\{[^}]*color:var\(--on-red\)/); assert.match(html, /\.ler\{[^}]*color:var\(--on-red\)/); });
+t('prévia do WhatsApp com imagem e endereço', () => { assert.match(html, /og:image" content="https:\/\/rogefisica\.github\.io\/auxilio-tecnologico\/og\.png"/); assert.match(html, /og:url/); });
 console.log(process.exitCode ? 'Há falhas' : `OK ${n} testes`);

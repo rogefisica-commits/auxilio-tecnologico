@@ -3,7 +3,7 @@
 Site gratuito, feito pelo professor Rogério Santos, para os colegas da rede estadual do RJ (SEEDUC e DEGASE) escolherem um notebook, desktop ou tablet que cumpra as regras da cota de compensação de despesas tecnológicas de R$ 5.000.
 
 ## Arquivos
-- `index.html`: o site inteiro (HTML, CSS e JavaScript num só arquivo, sem build). Publicado no GitHub Pages.
+- `index.html`: o site inteiro (HTML, CSS e JavaScript num só arquivo, sem build). Publicado no GitHub Pages em https://rogefisica.github.io/auxilio-tecnologico/ (repositório rogefisica/auxilio-tecnologico, branch main). Para atualizar: `git commit` e `git push`.
 - `CLAUDE.md`: este resumo do projeto.
 - `SEI_ERJ - 147502667 - Minuta de Decreto.PDF`: a minuta. As especificações estão no Anexo Único (páginas 3 a 5).
 - `tests/teste.mjs`: testes automáticos. Rode `node tests/teste.mjs` depois de cada mudança (deve dizer `OK`).
@@ -28,6 +28,7 @@ Site gratuito, feito pelo professor Rogério Santos, para os colegas da rede est
 - Filtro de valor tem opção "Outro valor..." com campo livre.
 - Filtros de processador, RAM, armazenamento e tela mudam conforme o tipo (`FOP` e `opcoesFiltro()`): só aparecem opções com pelo menos um modelo em `M`.
 - A conferência lê a geração do Intel e a série do Ryzen (`serieRyzen()`): Ryzen 4000 ou mais novo serve (decisão do professor, dez/2026), 3000 é alerta, 2000 ou mais antigo não serve; nomes novos de 3 dígitos (Ryzen 5 220, AI 5 330) servem. Intel "Core 3/5/7 (sem i)" (ex.: Core 5 120U) também é reconhecido e serve. Se o professor digitar o código do modelo Intel (1235) no campo de geração, o site calcula a geração (12).
+- `og.png`: imagem da prévia do WhatsApp (1200×630), apontada pelas meta tags `og:image`.
 - Botão "Mandar para um colega" usa o compartilhamento do celular ou abre o WhatsApp. Quando o site estiver no GitHub Pages, dá para pôr `og:image` com o endereço completo de uma imagem.
 
 ## Cuidados ao atualizar
