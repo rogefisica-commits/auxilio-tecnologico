@@ -3,7 +3,7 @@
 Site gratuito, feito pelo professor Rogério Santos, para os colegas da rede estadual do RJ (SEEDUC e DEGASE) escolherem um notebook, desktop ou tablet que cumpra as regras da cota de compensação de despesas tecnológicas de R$ 5.000.
 
 ## Arquivos
-- `index.html`: o site inteiro (HTML, CSS e JavaScript num só arquivo, sem build). Publicado no GitHub Pages em https://rogefisica.github.io/auxilio-tecnologico/ (repositório rogefisica/auxilio-tecnologico, branch main). Para atualizar: `git commit` e `git push`.
+- `index.html`: o site inteiro (HTML, CSS e JavaScript num só arquivo, sem build). Publicado no GitHub Pages em https://rogefisica-commits.github.io/auxilio-tecnologico/ (repositório rogefisica-commits/auxilio-tecnologico, branch main). Para atualizar: `git commit` e `git push`.
 - `CLAUDE.md`: este resumo do projeto.
 - `SEI_ERJ - 147502667 - Minuta de Decreto.PDF`: a minuta. As especificações estão no Anexo Único (páginas 3 a 5).
 - `tests/teste.mjs`: testes automáticos. Rode `node tests/teste.mjs` depois de cada mudança (deve dizer `OK`).
