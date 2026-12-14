@@ -1,0 +1,5 @@
+# Fica só no computador do professor
+*.pdf
+*.PDF
+docs/
+.claude/

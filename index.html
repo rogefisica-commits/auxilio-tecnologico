@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Buscador do auxílio tecnológico</title>
+<meta name="claude:search" content="Buscador de notebooks, desktops e tablets que cumprem as especificações mínimas da minuta da cota de compensação de despesas tecnológicas de R$ 5.000 para servidores da educação do Rio de Janeiro. O professor escolhe o tipo de aparelho e as características, vê modelos que servem com preço de referência e abre links para comparar preços nas lojas. Também confere se um aparelho qualquer passa nos requisitos.">
+<meta name="description" content="Ache notebook, desktop ou tablet que cumpre as regras da cota de R$ 5.000 da SEEDUC e do DEGASE, com preços de referência e links para comparar nas lojas.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Buscador do auxílio tecnológico (R$ 5.000)">
+<meta property="og:description" content="Ache o notebook, desktop ou tablet que cumpre as regras da cota da SEEDUC e do DEGASE, e compare preços. Gratuito, feito por um professor da rede.">
+<meta property="og:locale" content="pt_BR">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#eef2f4);--mut:light-dark(#55606a,#9fb0ba);--red:light-dark(#e3120b,#ff5a4f);--sl:light-dark(#2e6f8e,#7fb6d1);--pan:light-dark(#e3ecf0,#1a2830);--line:light-dark(#d5dde2,#2b3b45);--ok:light-dark(#1d6b3a,#6fd49a);--warn:light-dark(#9a5a00,#f0b35a);--on-red:light-dark(#fff,#10191e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Source Serif 4",Georgia,serif;line-height:1.08;margin:0}
+h2{font-size:clamp(24px,4vw,32px);margin-bottom:12px}
+.w{max-width:1240px;margin:0 auto;padding:0 18px}
+a{color:var(--sl)}
+button,select,input{font:inherit;font-size:16px}
+:focus-visible{outline:3px solid var(--sl);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{border-bottom:1px solid var(--line);padding:22px 0 20px}
+.tab{display:inline-block;background:var(--red);color:var(--on-red);font-weight:600;font-size:14px;padding:4px 10px;margin-bottom:14px}
+header h1{font-size:clamp(32px,6vw,52px);max-width:16em}
+header p{color:var(--mut);max-width:62ch;margin:10px 0 0}
+.aviso{background:var(--pan);border-left:4px solid var(--red);padding:10px 14px;margin-top:16px;font-size:15px;max-width:70ch}
+.compartilhar{margin-top:14px;min-height:44px;padding:0 18px;border:2px solid var(--ok);background:var(--bg);color:var(--ok);font-weight:600;cursor:pointer}
+.compartilhar:hover{background:color-mix(in srgb,var(--ok) 10%,var(--bg))}
+</style>
+<header><div class="w">
+<span class="tab">Cota de R$ 5.000 · SEEDUC e DEGASE</span>
+<h1>Ache o aparelho que serve e o melhor preço</h1>
+<p>Escolha o tipo e o que você precisa. Aparecem só modelos que cumprem as especificações mínimas, com preço de referência e atalhos para comparar preços nas lojas.</p>
+<div class="aviso"><b>Atenção:</b> as regras aqui seguem a <b>minuta</b> do decreto (SEI 147502667). O texto publicado pode mudar algum requisito. Confira sempre a ficha técnica antes de comprar. Preços de referência pesquisados em dezembro de 2026.</div>
+<button id="compartilhar" class="compartilhar" type="button">Mandar para um colega</button>
+</div></header>
+
+<style>
+.busca{background:var(--pan);padding:22px 0}
+.tipos{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tipos button{min-height:44px;padding:0 18px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;font-weight:600}
+.tipos button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px}
+label{display:block;font-size:14px;font-weight:600}
+select,input{display:block;width:100%;min-height:44px;margin-top:4px;padding:0 10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+</style>
+<section class="busca"><div class="w">
+<div class="tipos" role="group" aria-label="Tipo de aparelho">
+<button data-t="notebook" aria-pressed="true">Notebook</button>
+<button data-t="desktop" aria-pressed="false">Desktop / All-in-one</button>
+<button data-t="tablet" aria-pressed="false">Tablet</button>
+</div>
+<div class="campos">
+<label>Processador<select id="cpu"><option value="0">Qualquer um que sirva</option></select></label>
+<label>Memória RAM<select id="ram"><option value="0">O mínimo da regra</option></select></label>
+<label>Armazenamento<select id="ssd"><option value="0">O mínimo da regra</option></select></label>
+<label id="ltela">Tela<select id="tela"><option value="0">O mínimo da regra</option></select></label>
+<label>Quanto quer gastar (até)<select id="max"><option value="5000">R$ 5.000</option><option value="3000">R$ 3.000</option><option value="4000">R$ 4.000</option><option value="99999">Posso completar do bolso</option><option value="x">Outro valor...</option></select></label>
+<label id="lmaxv" hidden>Valor máximo (R$)<input id="maxv" type="number" inputmode="numeric" min="0" step="100" placeholder="Ex.: 3500"></label>
+</div>
+</div></section>
+
+<style>
+.res{padding:26px 0}
+.cab{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:4px}
+.cab small{color:var(--mut);font-size:14px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;padding:16px 0;border-bottom:1px solid var(--line)}
+.item h3{margin:0;font-size:18px}
+.spec{color:var(--mut);font-size:15px}
+.preco{text-align:end;font-family:"Source Serif 4",Georgia,serif;font-size:26px;font-weight:700;white-space:nowrap}
+.preco small{display:block;font:13px Inter,sans-serif;color:var(--mut)}
+.selo{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;margin-top:6px}
+.ok{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
+.at{background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warn)}
+.obs{font-size:14px;margin:6px 0 0}
+.lojas{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+.lojas a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border:1px solid var(--line);text-decoration:none;font-size:14px;font-weight:500}
+.lojas a:hover{border-color:var(--sl)}
+.cod{font-size:13px;color:var(--mut);margin-left:6px}
+.cp{min-height:32px;padding:0 10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:13px;cursor:pointer}
+.vazio{padding:20px 0;color:var(--mut)}
+.livre{background:var(--pan);padding:16px;margin-top:20px}
+.livre p{margin:0 0 8px}
+@media(max-width:560px){.item{grid-template-columns:1fr}.preco{text-align:start}}
+</style>
+<section class="res"><div class="w">
+<div class="cab"><h2 id="tit">Notebooks que servem</h2><small id="cont"></small></div>
+<div id="lista"></div>
+<div class="livre">
+<p><b>Busque também fora desta lista</b>, com as características que você escolheu:</p>
+<div class="lojas" id="livre"></div>
+</div>
+<p class="spec" style="margin-top:14px">Os botões das lojas buscam pelo <b>código do fabricante</b> quando ele existe, para o modelo exato aparecer no topo. Se a loja mostrar parecidos, confira se o código no anúncio é o mesmo. Preços de referência pesquisados em dezembro de 2026, à vista ou no Pix. Eles mudam todo dia: clique nas lojas para ver o preço de hoje.</p>
+</div></section>
+
+<style>
+.nao{background:var(--pan);padding:26px 0}
+.nao ul{margin:0;padding-left:20px}
+.nao li{margin:8px 0}
+</style>
+<section class="nao"><div class="w">
+<h2>Cuidado: estes parecem servir, mas não passam</h2>
+<ul id="naolista"></ul>
+</div></section>
+
+<style>
+.conf{padding:26px 0;border-bottom:1px solid var(--line)}
+.conf .campos{margin:12px 0}
+#veredito{margin-top:12px}
+#veredito div{padding:6px 0;border-bottom:1px solid var(--line)}
+textarea{display:block;width:100%;margin:6px 0 10px;padding:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px/1.4 Inter,sans-serif;resize:vertical}
+.ler{min-height:44px;padding:0 20px;border:0;background:var(--red);color:var(--on-red);font-weight:600;cursor:pointer}
+#lido b{color:var(--ink)}
+.vt{font-family:"Source Serif 4",Georgia,serif;font-size:24px;font-weight:700;margin:6px 0}
+</style>
+<section class="conf"><div class="w">
+<h2>Achou outro aparelho? Confira se ele serve</h2>
+<label for="cola">Cole aqui o link do produto ou, melhor ainda, o título e a ficha técnica do anúncio</label>
+<textarea id="cola" rows="4" placeholder="Ex.: https://www.magazineluiza.com.br/notebook-lenovo-ideapad-slim-3i-intel-core-i5-13420h-8gb-512gb-ssd-15-3-full-hd... ou Notebook Lenovo IdeaPad Slim 3i Core i5-13420H 8GB 512GB SSD 15,3&quot; WUXGA"></textarea>
+<button id="ler" class="ler">Conferir o anúncio</button>
+<p id="lido" class="spec"></p>
+<p class="spec">Os campos abaixo são preenchidos sozinhos com o que for encontrado. Complete ou corrija o que faltar.</p>
+<div class="campos" id="ccampos"></div>
+<div id="veredito"></div>
+</div></section>
+
+<style>
+.regras{padding:26px 0 40px}
+.regras ol{padding-left:20px;max-width:75ch}
+.regras li{margin:8px 0}
+footer{border-top:2px solid var(--ink);padding:14px 0 30px;color:var(--mut);font-size:14px}
+</style>
+<section class="regras"><div class="w">
+<h2>O que a minuta exige na compra</h2>
+<ol>
+<li>Só valem <b>tablet, notebook ou desktop</b>. Marca, modelo e loja são livres.</li>
+<li>A <b>nota fiscal (ou documento equivalente) tem de estar no seu nome</b> e identificar o aparelho, para dar para conferir as especificações.</li>
+<li>Prazo para comprovar: <b>60 dias</b> depois que o dinheiro cair. Compras feitas desde <b>1º de janeiro de 2026</b> também valem.</li>
+<li>Não precisa gastar os R$ 5.000 inteiros nem devolver a diferença, desde que compre pelo menos um aparelho que sirva.</li>
+<li>Se não comprovar, ou se o aparelho não cumprir os mínimos, terá de <b>devolver o valor inteiro</b>.</li>
+<li>Quem tem duas matrículas recebe uma cota só.</li>
+<li>Têm direito os servidores efetivos e os comissionados em exercício na SEEDUC e no DEGASE, e também os <b>professores contratados por tempo determinado</b>.</li>
+<li><b>Não recebe</b> quem, na data do pagamento, estiver cedido a órgão fora da SEEDUC e do DEGASE, de <b>licença sem remuneração</b> para tratar de interesses particulares, ou afastado por motivo que não conte como exercício. Contam como exercício só: férias, casamento e luto (até 8 dias), estágio experimental, licença à gestante, acidente em serviço ou doença profissional, doença de notificação compulsória, missão oficial, prova de concurso, serviço obrigatório (militar, júri) e trânsito para nova sede.</li>
+<li>Antes de receber, é preciso assinar eletronicamente um <b>Termo de Responsabilidade e Adesão</b>.</li>
+</ol>
+</div></section>
+<footer><div class="w">Ferramenta independente e gratuita, feita por um professor da rede. Não é um site oficial da SEEDUC. Na dúvida, vale o texto do decreto publicado.</div></footer>
+
+<script>
+{
+// ===== REGRAS DA MINUTA (mude aqui se o decreto final mudar) =====
+const REGRAS={
+notebook:{ram:8,ssd:256,tela:14,res:'Full HD',gar:12},
+desktop:{ram:8,ssd:256,monitor:21.5,res:'Full HD',gar:12,usb:4,usb3:2},
+tablet:{ram:6,arm:128,tela:10.5,nucleos:8,camT:8,camF:5,bat:7000,horas:8,gar:12}
+};
+// ===== MODELOS (n=nome, c=processador, cn=nível 3/5/7, r=RAM, s=armazenamento, t=tela, ct/cf=câmeras traseira/frontal em MP, b=bateria mAh, h=horas de uso, bt=Bluetooth (tablets, conferidos nas fichas em dez/2026), p=preço de referência, l=onde, st=ok|at, o=observação, q=termo de busca) =====
+const M=[
+// ---------- NOTEBOOKS ----------
+{k:'notebook',n:'Asus Vivobook Go 15 (Linux)',cod:'E1504FA-NJ732',c:'Ryzen 5 7520U',cn:5,r:8,s:512,t:15.6,x:'Full HD',p:2815,l:'Americanas',st:'ok',o:'Vem com Linux, que é aceito pela minuta.'},
+{k:'notebook',n:'Asus Vivobook Go 15 (Windows 11)',cod:'E1504FA-NJ836W',c:'Ryzen 5 7520U',cn:5,r:8,s:512,t:15.6,x:'Full HD',p:2990,l:'Amazon',st:'ok'},
+{k:'notebook',n:'Vaio FE16 16 GB (Linux)',cod:'VJFE69F11X-B0711H',c:'Ryzen 5 5625U',cn:5,r:16,s:512,t:16,x:'WUXGA (1920×1200)',p:3059,l:'Buscapé',st:'ok'},
+{k:'notebook',n:'Asus Vivobook Go 15 16 GB (Linux)',cod:'E1504FA-NJ1288',c:'Ryzen 5 7520U',cn:5,r:16,s:512,t:15.6,x:'Full HD',p:3399,l:'Casas Bahia',st:'ok'},
+{k:'notebook',n:'Acer Aspire 5',cod:'A515-45-R2A3',c:'Ryzen 5 5500U',cn:5,r:8,s:512,t:15.6,x:'Full HD',p:3399,l:'Buscapé',st:'ok'},
+{k:'notebook',n:'Lenovo IdeaPad Slim 3i (Linux)',cod:'83NSS00000',c:'Core i5-13420H',cn:5,r:8,s:512,t:15.3,x:'WUXGA (1920×1200)',p:3499,l:'Buscapé',st:'ok'},
+{k:'notebook',n:'Positivo Vision R15 16 GB',cod:'R516512A-15',c:'Ryzen 5 5500U',cn:5,r:16,s:512,t:15.6,x:'',p:3509,l:'Buscapé',st:'at',o:'Confira na ficha se a tela é Full HD (1920×1080) antes de comprar.'},
+{k:'notebook',n:'Vaio FE16 16 GB (Windows 11)',cod:'VJFE69F11X-B0721H',c:'Ryzen 5 5625U',cn:5,r:16,s:512,t:16,x:'WUXGA (1920×1200)',p:3599,l:'Buscapé',st:'ok'},
+{k:'notebook',n:'Samsung Galaxy Book4 Core i5',cod:'NP750XGJ-KG3BR',c:'Core i5-1335U',cn:5,r:8,s:512,t:15.6,x:'Full HD',p:3869,l:'KaBuM',st:'ok',o:'Só esta versão com Core i5. A do Ryzen 5 tem tela HD e não serve.'},
+{k:'notebook',n:'Lenovo IdeaPad Slim 3i (Windows 11)',cod:'83NS0002BR',c:'Core i5-13420H',cn:5,r:8,s:512,t:15.3,x:'WUXGA (1920×1200)',p:3899,l:'Buscapé',st:'ok'},
+{k:'notebook',n:'Acer Aspire Go 15 16 GB',cod:'AG15-71P-53R6',c:'Core i5-13420H',cn:5,r:16,s:512,t:15.6,x:'Full HD',p:4699,l:'Buscapé',st:'ok'},
+{k:'notebook',n:'Dell Inspiron 15',cod:'I15-I1300-A30P',c:'Core i5-1334U',cn:5,r:8,s:512,t:15.6,x:'Full HD 120 Hz',p:4742,l:'Magalu',st:'ok'},
+{k:'notebook',n:'Lenovo IdeaPad Slim 3i 16 GB (Windows 11)',cod:'83NS0001BR',c:'Core i5-13420H',cn:5,r:16,s:512,t:15.3,x:'WUXGA (1920×1200)',p:4839,l:'Buscapé',st:'ok'},
+{k:'notebook',n:'Asus Vivobook 15 16 GB (Linux)',cod:'X1504VA-NJ1746',c:'Core i5-1334U',cn:5,r:16,s:512,t:15.6,x:'Full HD',p:null,l:'',st:'ok'},
+{k:'notebook',n:'Acer Aspire 15',cod:'A15-51M-54E6',c:'Core i5-13420H',cn:5,r:8,s:512,t:15.6,x:'Full HD',p:null,l:'',st:'ok'},
+{k:'notebook',n:'Lenovo IdeaPad Slim 5 (14")',cod:'83NJ0002BR',c:'Ryzen AI 5 330',cn:5,r:16,s:512,t:14,x:'WUXGA (1920×1200)',p:null,l:'',st:'ok'},
+{k:'notebook',n:'Positivo Vision R15M',cod:'',q:'Positivo Vision R15M Ryzen 5 5625U 16GB 512GB',c:'Ryzen 5 5625U',cn:5,r:16,s:512,t:15.6,x:'Full HD',p:2800,l:'média de preços',st:'ok'},
+// ---------- DESKTOPS ----------
+{k:'desktop',n:'All-in-one Ital i5 23,8"',cod:'',q:'All in One Ital Intel Core i5 8GB SSD 256GB 23,8 Full HD',c:'Core i5 (geração não informada)',cn:5,r:8,s:256,t:23.8,x:'Full HD',p:3501,l:'Magalu',st:'at',o:'O anúncio não diz a geração do i5. Só compre se for 10ª geração ou mais nova.'},
+{k:'desktop',n:'All-in-one Concórdia i5-12400 23,8"',cod:'',q:'All In One Concórdia Core i5 12400 8GB SSD 256gb 23.8',c:'Core i5-12400',cn:5,r:8,s:256,t:23.8,x:'Full HD',p:4221,l:'KaBuM',st:'ok',o:'Pode vir sem sistema. Instale Linux (grátis) ou Windows.'},
+{k:'desktop',n:'All-in-one AOC i5 23,8" 8 GB',cod:'',q:'Computador All In One AOC 23.8 Intel i5 8GB SSD 512GB Windows 11',c:'Core i5 (geração não informada)',cn:5,r:8,s:512,t:23.8,x:'Full HD',p:4332,l:'Buscapé',st:'at',o:'Confira a geração do i5 na ficha: precisa ser 10ª ou mais nova.'},
+{k:'desktop',n:'All-in-one AOC i5 12ª geração 16 GB',cod:'',q:'Computador AOC All In One I5 12 Ger 23.8 16gb 512g SSD Windows 11',c:'Core i5 12ª geração',cn:5,r:16,s:512,t:23.8,x:'Full HD',p:4420,l:'Zoom',st:'ok'},
+{k:'desktop',n:'Lenovo ThinkCentre neo 30s Gen 5 (sem monitor)',cod:'13DJ000BBO',c:'Core i5-13420H',cn:5,r:8,s:256,t:0,x:'',p:4535,l:'Magalu',st:'at',o:'Vem sem monitor e sem Windows. Some um monitor Full HD de 21,5" ou mais; o Linux gratuito serve.'},
+{k:'desktop',n:'Lenovo ThinkCentre neo 50s Gen 5 (sem monitor)',cod:'13EJ0007BO',c:'Core i5-14400',cn:5,r:8,s:256,t:0,x:'',p:5570,l:'Magalu',st:'at',o:'Vem sem monitor. Some um monitor Full HD de 21,5" ou mais.'},
+{k:'desktop',n:'Lenovo IdeaCentre AIO 24IRH9',cod:'F0HN011KBO',c:'Core i5-13420H',cn:5,r:8,s:512,t:23.8,x:'Full HD',p:5847,l:'Magalu',st:'ok'},
+{k:'desktop',n:'Dell 24 All-in-one EC24250',cod:'AIO-i1303-M10',c:'Core i5 13ª geração',cn:5,r:8,s:512,t:23.8,x:'Full HD',p:6399,l:'Amazon',st:'ok'},
+// ---------- TABLETS ----------
+{k:'tablet',n:'Xiaomi Redmi Pad SE 8 GB / 256 GB',ct:8,cf:5,b:8000,bt:'5.0',cod:'',q:'Xiaomi Redmi Pad SE 256GB 8GB RAM 11',c:'8 núcleos (Snapdragon 680)',cn:3,r:8,s:256,t:11,x:'',p:1308,l:'Magalu',st:'at',o:'Modelo de 2023. A minuta exige sistema com suporte e atualizações de segurança vigentes: confira antes.'},
+{k:'tablet',n:'Xiaomi Redmi Pad 2 8 GB / 256 GB',ct:8,cf:5,b:9000,bt:'5.3',cod:'',q:'Xiaomi Redmi Pad 2 WiFi 256GB 8GB RAM',c:'8 núcleos (Helio G100)',cn:5,r:8,s:256,t:11,x:'',p:1503,l:'Magalu',st:'ok',o:'Só a versão de 8 GB. A de 4 GB não serve.'},
+{k:'tablet',n:'Samsung Galaxy Tab A11+ 6 GB / 128 GB',ct:8,cf:5,b:7040,bt:'5.3',cod:'',q:'Samsung Galaxy Tab A11+ 128GB 6GB RAM',c:'8 núcleos',cn:3,r:6,s:128,t:11,x:'',p:1646,l:'Magalu',st:'ok',o:'Não confunda com o Tab A11 sem o "+", de 8,7", que não serve.'},
+{k:'tablet',n:'Xiaomi Redmi Pad Pro 12,1"',ct:8,cf:8,b:10000,bt:'5.2',cod:'',q:'Xiaomi Redmi Pad Pro 256GB 8GB RAM 12,1',c:'8 núcleos (Snapdragon 7s Gen 2)',cn:5,r:8,s:256,t:12.1,x:'',p:1900,l:'Amazon',st:'ok'},
+{k:'tablet',n:'Xiaomi Poco Pad 12,1"',ct:8,cf:8,b:10000,bt:'5.2',cod:'',q:'Xiaomi Poco Pad 256GB 8GB RAM 12.1',c:'8 núcleos (Snapdragon 7s Gen 2)',cn:5,r:8,s:256,t:12.1,x:'',p:1995,l:'Amazon',st:'ok'},
+{k:'tablet',n:'Lenovo Idea Tab 256 GB',ct:8,cf:5,b:7040,bt:'5.2',cod:'',q:'Tablet Lenovo Idea Tab 256GB 11 Android 15',c:'8 núcleos (Dimensity 6300)',cn:5,r:8,s:256,t:11,x:'',p:2063,l:'Buscapé',st:'ok'},
+{k:'tablet',n:'Samsung Galaxy Tab S10 Lite 8 GB / 256 GB',ct:8,cf:5,b:8000,bt:'5.3',cod:'SM-X400N',c:'8 núcleos (Exynos 1380)',cn:5,r:8,s:256,t:10.9,x:'',p:2339,l:'Buscapé',st:'ok'},
+{k:'tablet',n:'Xiaomi Pad 7',ct:13,cf:8,b:8850,bt:'5.4',cod:'',q:'Xiaomi Pad 7 256GB 8GB RAM 11,2',c:'8 núcleos (Snapdragon 7+ Gen 3)',cn:7,r:8,s:256,t:11.2,x:'',p:2380,l:'Magalu',st:'ok'},
+{k:'tablet',n:'Xiaomi Redmi Pad 2 Pro',ct:8,cf:8,b:12000,cod:'',q:'Xiaomi Redmi Pad 2 Pro 256GB 8GB RAM',c:'8 núcleos (Snapdragon 7s Gen 4)',cn:5,r:8,s:256,t:12.1,x:'',p:2412,l:'Magalu',st:'ok'},
+{k:'tablet',n:'Samsung Galaxy Tab S10 FE + S Pen',ct:13,cf:12,b:8000,bt:'5.3',cod:'',q:'Samsung Galaxy Tab S10 FE 8GB 128GB S Pen WiFi',c:'8 núcleos (Exynos 1580)',cn:5,r:8,s:128,t:10.9,x:'',p:2882,l:'Magalu',st:'ok'},
+{k:'tablet',n:'Samsung Galaxy Tab S9 FE+ 12,4"',ct:8,cf:12,b:10090,bt:'5.3',cod:'SM-X610N',c:'8 núcleos (Exynos 1380)',cn:5,r:8,s:128,t:12.4,x:'',p:3275,l:'Extra',st:'ok'},
+{k:'tablet',n:'Apple iPad 11ª geração (A16, 128 GB)',ct:12,cf:12,b:null,h:10,bt:'5.3',cod:'',q:'Apple iPad 11 geração chip A16 Wi-Fi 128GB',c:'A16 (5 núcleos)',cn:5,r:6,s:128,t:11,x:'',p:3743,l:'Magalu',st:'at',o:'A minuta pede 8 núcleos "ou arquitetura equivalente". O A16 tem 5 núcleos e é forte, mas a aceitação depende da análise.'},
+{k:'tablet',n:'Samsung Galaxy Tab S10 FE+ 5G 13,1"',ct:13,cf:12,b:10090,bt:'5.3',cod:'',q:'Samsung Galaxy Tab S10 FE+ 5G 128GB 8GB',c:'8 núcleos (Exynos 1580)',cn:5,r:8,s:128,t:13.1,x:'',p:4797,l:'Magalu',st:'ok'}
+];
+const NAO={
+notebook:['<b>Lenovo IdeaPad 1 com Ryzen 5 7520U</b> (82X5S00500, 82X5000GBR): tela HD. A minuta exige Full HD.','<b>HP 256R G9</b>: tela HD (1366×768).','<b>Galaxy Book4 com Ryzen 5 7520U</b>: tela HD.','<b>Concórdia C3115</b>: tela HD.','<b>MacBook Neo e MacBook Air 13"</b>: tela abaixo de 14 polegadas.','Qualquer notebook com <b>HD de disco</b> ou <b>eMMC</b> no lugar do SSD, ou com <b>4 GB</b> de RAM.'],
+desktop:['<b>All-in-one com i5-5300U ou i5-7200U</b> (Grasep, Maximus e parecidos): geração antiga, que não é mais vendida nem tem suporte.','<b>"Computador completo Core i5" baratinho</b> (R$ 900 a 2.000): costuma ser i5 de 2ª a 4ª geração e vem com monitor de 19".','<b>Concórdia i5-10400T com SSD de 240 GB</b>: a minuta exige pelo menos 256 GB.','All-in-one com <b>HD de 1 TB</b> em vez de SSD.','Desktop sem monitor só conta se você comprar junto um monitor Full HD de 21,5" ou mais.'],
+tablet:['<b>Redmi Pad 2 de 4 GB</b>: a minuta exige 6 GB de RAM física. A "RAM virtual" (8+8 GB) não conta.','<b>TCL Tab 11 FE "8 GB"</b>: são 4 GB de verdade mais 4 GB virtuais.','<b>Galaxy Tab A11 e Tab A9</b> (sem o +): tela de 8,7".','Tablets genéricos baratos que anunciam "12 GB" somando RAM virtual.']
+};
+const LOJAS=[['Google Shopping',q=>'https://www.google.com/search?tbm=shop&q='+encodeURIComponent(q)],['Zoom (compara lojas)',q=>'https://www.zoom.com.br/search?q='+encodeURIComponent(q)],['Buscapé',q=>'https://www.buscape.com.br/search?q='+encodeURIComponent(q)],['Mercado Livre',q=>'https://lista.mercadolivre.com.br/'+encodeURIComponent(q.replace(/\s+/g,'-'))],['Magalu',q=>'https://www.magazineluiza.com.br/busca/'+encodeURIComponent(q)+'/'],['Amazon',q=>'https://www.amazon.com.br/s?k='+encodeURIComponent(q)],['KaBuM',q=>'https://www.kabum.com.br/busca/'+encodeURIComponent(q.replace(/\s+/g,'-'))]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+const qq=m=>m.q||(m.n.split(' ')[0]+' '+m.cod);
+const links=q=>LOJAS.map(([n,f])=>`<a href="${f(q)}" target="_blank" rel="noopener">${n}</a>`).join('');
+const $=id=>document.getElementById(id);
+let tipo='notebook',ultimoLido='';
+try{tipo=localStorage.getItem('aux-tipo')||'notebook'}catch(e){}
+const nomes={notebook:'Notebooks',desktop:'Desktops e all-in-ones',tablet:'Tablets'};
+const pol=v=>String(v).replace('.',',')+'"';
+const gb=v=>v>=1000?(v/1000)+' TB':v+' GB';
+// Opções dos filtros por tipo. Só aparecem as que têm pelo menos um modelo na lista M.
+const CPU_PC=[[5,'Intermediário ou melhor (i5, Ryzen 5)'],[7,'Avançado (i7, Ryzen 7)']];
+const FOP={
+notebook:{cpu0:'Mínimo: i3 ou Ryzen 3',cpu:CPU_PC,tela:[15,16],ram:[16,32],ssd:[512,1000]},
+desktop:{cpu0:'Mínimo: i3 ou Ryzen 3',cpu:CPU_PC,tela:[23.8,27],ram:[16,32],ssd:[512,1000]},
+tablet:{cpu0:'Mínimo: 8 núcleos',cpu:[[5,'Intermediário ou melhor'],[7,'Topo de linha']],tela:[11,12],ram:[8,12],ssd:[256,512]}
+};
+function opcoesFiltro(tp){
+ const R=REGRAS[tp],F=FOP[tp],ms=M.filter(m=>m.k===tp),tem=f=>ms.some(f);
+ const tmin=R.tela??R.monitor,rmin=R.ram,smin=R.ssd??R.arm;
+ return {
+  cpu:[[0,F.cpu0],...F.cpu.filter(([v])=>tem(m=>m.cn>=v))],
+  tela:[[0,'Mínimo: '+pol(tmin)],...F.tela.filter(v=>tem(m=>m.t>=v)).map(v=>[v,pol(v)+' ou mais'])],
+  ram:[[0,'Mínimo: '+rmin+' GB'],...F.ram.filter(v=>tem(m=>m.r>=v)).map(v=>[v,v+' GB ou mais'])],
+  ssd:[[0,'Mínimo: '+gb(smin)],...F.ssd.filter(v=>tem(m=>m.s>=v)).map(v=>[v,gb(v)+' ou mais'])]
+ };
+}
+function preencheFiltros(){
+ const o=opcoesFiltro(tipo);
+ for(const id of ['cpu','tela','ram','ssd']){
+  const e=$(id);if(e.dataset.t===tipo)continue;
+  const v=e.value;e.innerHTML=o[id].map(([x,r])=>`<option value="${x}">${esc(r)}</option>`).join('');
+  e.dataset.t=tipo;e.value=o[id].some(([x])=>String(x)===v)?v:'0';
+ }
+ $('ltela').firstChild.textContent=tipo==='desktop'?'Monitor':'Tela';
+}
+// Série do Ryzen pelo número do modelo: 5500U -> 5000. Ryzen AI e os nomes novos de 3 dígitos (Ryzen 5 220, AI 5 330) devolvem o próprio número (100 a 999 = linha nova).
+function serieRyzen(txt){
+ const t=String(txt).toLowerCase();
+ let m=t.match(/ryzen\s*ai\s*(?:max\+?\s*)?[3579]?\s*(?:pro\s*)?(?:hx\s*)?(\d{3})\b(?!\s*(?:gb|tb))/);
+ if(m)return +m[1];
+ if(/ryzen\s*ai\b/.test(t))return 300;
+ m=t.match(/ryzen\s*[3579]\s*(?:pro\s*)?(\d)\d{3}/);
+ if(m)return +m[1]*1000;
+ m=t.match(/ryzen\s*[3579]\s*(?:pro\s*)?(\d{3})\b(?!\s*(?:gb|tb))/);
+ return m?+m[1]:null;
+}
+
+function render(){
+ document.querySelectorAll('.tipos button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===tipo));
+ preencheFiltros();
+ const f={cpu:+$('cpu').value,ram:+$('ram').value,ssd:+$('ssd').value,tela:+$('tela').value,max:$('max').value==='x'?(+$('maxv').value||99999):+$('max').value};
+ $('lmaxv').hidden=$('max').value!=='x';
+ const r=M.filter(m=>m.k===tipo&&m.cn>=f.cpu&&m.r>=f.ram&&m.s>=f.ssd&&(m.t===0||m.t>=f.tela)&&(m.p===null||m.p<=f.max)).sort((a,b)=>(a.p??1e9)-(b.p??1e9));
+ $('tit').textContent=nomes[tipo]+' que servem';
+ $('cont').textContent=r.length+(r.length===1?' modelo':' modelos')+', do mais barato ao mais caro';
+ $('lista').innerHTML=r.length?r.map(m=>`<div class="item"><div><h3>${esc(m.n)}</h3>
+<div class="spec">${esc(m.c)} · ${m.r} GB RAM · ${m.s>=1000?'1 TB':m.s+' GB'}${m.t?' · tela '+String(m.t).replace('.',',')+'"':''}${m.x?' '+esc(m.x):''}${m.ct?' · câmeras '+m.ct+' + '+m.cf+' MP · bateria '+(m.b?m.b.toLocaleString('pt-BR')+' mAh':'até '+m.h+' h de uso'):''}</div>
+<span class="selo ${m.st==='ok'?'ok':'at'}">${m.st==='ok'?'Cumpre a minuta':'Cumpre com cuidado'}</span>${m.cod?` <span class="cod">Código: <b>${esc(m.cod)}</b> <button class="cp" data-c="${esc(m.cod)}">Copiar</button></span>`:''}${m.o?`<p class="obs">${esc(m.o)}</p>`:''}</div>
+<div class="preco">${m.p?brl(m.p):'—'}<small>${m.p?'referência, '+esc(m.l):'sem preço de referência'}</small></div>
+<div class="lojas">${links(qq(m))}</div></div>`).join(''):'<p class="vazio">Nenhum modelo da lista combina com essas escolhas. Afrouxe algum filtro ou use a busca livre abaixo.</p>';
+ const parts={notebook:['notebook'],desktop:['computador all in one'],tablet:['tablet']}[tipo];
+ if(f.cpu===5)parts.push(tipo==='tablet'?'':'i5');if(f.cpu===7)parts.push(tipo==='tablet'?'':'i7');
+ parts.push((f.ram||REGRAS[tipo].ram)+'GB');
+ if(tipo!=='tablet')parts.push('SSD '+(f.ssd||256)+'GB','Full HD');else parts.push((f.ssd||128)+'GB');
+ if(f.tela)parts.push(String(f.tela).replace('.',',')+' polegadas');
+ $('livre').innerHTML=links(parts.filter(Boolean).join(' '));
+ $('naolista').innerHTML=NAO[tipo].map(x=>`<li>${x}</li>`).join('');
+ campos();
+}
+
+// ===== CONFERÊNCIA DE UM APARELHO =====
+const CF={
+notebook:[['proc','Processador','sel',['Core i3','Core i5','Core i7 ou i9','Core Ultra','Core 3/5/7 (sem i)','Ryzen 3','Ryzen 5','Ryzen 7 ou 9','Apple M','Celeron, Pentium ou Athlon','Outro']],['ger','Geração Intel ou série Ryzen (ex.: 13 ou 5000)','num'],['ram','RAM (GB)','num'],['arm','Tipo de armazenamento','sel',['SSD','HD (disco)','eMMC']],['cap','Armazenamento (GB)','num'],['tela','Tela (polegadas)','num'],['res','Resolução','sel',['Full HD ou maior','HD (1366×768)']],['cam','Webcam','sel',['Sim, 720p ou melhor','Não tem']],['gar','Garantia (meses)','num']],
+desktop:[['proc','Processador','sel',['Core i3','Core i5','Core i7 ou i9','Core Ultra','Core 3/5/7 (sem i)','Ryzen 3','Ryzen 5','Ryzen 7 ou 9','Celeron, Pentium ou Athlon','Outro']],['ger','Geração Intel ou série Ryzen (ex.: 13 ou 5000)','num'],['ram','RAM (GB)','num'],['arm','Tipo de armazenamento','sel',['SSD','HD (disco)']],['cap','Armazenamento (GB)','num'],['tela','Monitor (polegadas)','num'],['res','Resolução do monitor','sel',['Full HD ou maior','Menor que Full HD']],['usb','Portas USB (total)','num'],['usb3','Portas USB 3.0 ou superior','num'],['gar','Garantia (meses)','num']],
+tablet:[['nuc','Núcleos do processador','num'],['ram','RAM física (GB, sem a virtual)','num'],['cap','Armazenamento (GB)','num'],['tela','Tela (polegadas)','num'],['camT','Câmera traseira (MP)','num'],['camF','Câmera frontal (MP)','num'],['bat','Bateria (mAh)','num'],['hor','Autonomia declarada (horas)','num'],['gar','Garantia (meses)','num']]
+};
+function campos(){
+ const c=$('ccampos');if(c.dataset.t===tipo)return;c.dataset.t=tipo;
+ c.innerHTML=CF[tipo].map(([id,l,t,o])=>`<label>${l}${t==='sel'?`<select id="c_${id}"><option value="">—</option>${o.map(x=>`<option>${x}</option>`).join('')}</select>`:`<input id="c_${id}" type="number" inputmode="decimal" min="0" step="any">`}</label>`).join('');
+ $('veredito').innerHTML='';
+}
+const LEMBRETE={notebook: 'Wi-Fi ac ou melhor e Bluetooth; pelo menos 2 portas USB, uma delas USB 3.0 ou melhor; saída de vídeo HDMI, DisplayPort ou USB-C; porta de áudio combinada (fone e microfone) ou equivalente; microfone e alto-falantes; teclado em português ABNT ou ABNT2 e touchpad; carregador bivolt (110 a 240 V); sistema operacional com suporte vigente. Quase todo notebook atual tem.', desktop: 'Wi-Fi ac ou melhor (pode ser por adaptador); porta de rede RJ-45 (pode ser por adaptador); saída de vídeo HDMI, DisplayPort ou USB-C; saída de fone e entrada de microfone; teclado em português ABNT ou ABNT2 e mouse; sistema operacional com suporte vigente. Monitor anunciado como 22" tem área visível de 21,5" e serve.', tablet: 'tela sensível ao toque; processador em linha de fabricação ou com suporte ativo; Wi-Fi ac ou melhor e Bluetooth 5.0 ou melhor; porta USB-C (ou equivalente) para dados e carga; microfone e alto-falantes; sistema com suporte vigente e atualizações de segurança em dia.'};
+function conferir(){
+ const v=id=>{const e=$('c_'+id);return e?e.value.replace(',','.'):''};
+ const R=REGRAS[tipo],out=[];
+ const chk=(ok,txt)=>out.push([ok,txt]);
+ const num=id=>v(id)===''?null:+v(id);
+ if(tipo!=='tablet'){
+  const p=v('proc');
+  if(p){const bom=/i3|i5|i7|Ultra|sem i|Ryzen|Apple/.test(p);chk(bom,bom?'Processador: '+p:'Processador '+p+' fica abaixo de i3/Ryzen 3');
+   const g0=num('ger'),g=g0!==null&&/^Core i/.test(p)&&g0>=1000?genIntel(String(Math.round(g0))):g0;if(/^Core i/.test(p)&&g!==null&&g>=100)chk('at','Não entendi a geração: use o número da geração (ex.: 12 para i5-1235U)');
+   else if(/^Core i/.test(p)&&g!==null)chk(g>=10?true:g>=8?'at':false,g>=10?'Geração '+g+'ª: ainda tem suporte':g>=8?'Geração '+g+'ª: antiga, pode ser questionada':'Geração '+g+'ª: não é mais vendida nem tem suporte');
+   else if(/^Ryzen/.test(p)&&g!==null&&g>=10&&g<100)chk('at','Não entendi a série do Ryzen: use 5000 para Ryzen 5 5500U, ou o número do modelo novo (ex.: 220, 330)');
+   else if(/^Ryzen/.test(p)&&g!==null){const s=g<10?g*1000:g<1000?9000:g;chk(s>=4000?true:s>=3000?'at':false,'Série '+(g<10?s:g)+' do Ryzen: '+(s>=4000?'ainda tem suporte':s>=3000?'antiga, pode ser questionada':'não é mais vendida nem tem suporte'))}}
+  const r=num('ram');if(r!==null)chk(r>=R.ram,'RAM: '+r+' GB (mínimo '+R.ram+')');
+  const a=v('arm');if(a)chk(a==='SSD','Armazenamento: '+a+(a==='SSD'?'':' (precisa ser SSD)'));
+  const cp=num('cap');if(cp!==null)chk(cp>=R.ssd,'Capacidade: '+cp+' GB (mínimo '+R.ssd+')');
+  const t=num('tela'),mt=tipo==='notebook'?R.tela:R.monitor;if(t!==null)chk(t>=mt,(tipo==='notebook'?'Tela: ':'Monitor: ')+String(t).replace('.',',')+'" (mínimo '+String(mt).replace('.',',')+'")');
+  const rs=v('res');if(rs)chk(/Full/.test(rs)&&!/Menor/.test(rs),'Resolução: '+rs);
+  if(tipo==='notebook'){const c=v('cam');if(c)chk(/Sim/.test(c),'Webcam: '+c);}
+  else{const u=num('usb');if(u!==null)chk(u>=R.usb,'USB: '+u+(u===1?' porta':' portas')+' (mínimo '+R.usb+')');
+   const u3=num('usb3');if(u3!==null)chk(u3>=R.usb3,'USB 3.0: '+u3+(u3===1?' porta':' portas')+' (mínimo '+R.usb3+')');}
+ }else{
+  const nc=num('nuc');if(nc!==null)chk(nc>=R.nucleos?true:'at',nc>=R.nucleos?'Núcleos: '+nc+' (mínimo '+R.nucleos+')':'Núcleos: '+nc+'. A minuta pede '+R.nucleos+' núcleos "ou arquitetura equivalente" (ex.: chips da Apple): pode ser aceito, depende da análise');
+  [['ram','RAM física','ram',' GB'],['cap','Armazenamento','arm',' GB'],['tela','Tela','tela','"'],['camT','Câmera traseira','camT',' MP'],['camF','Câmera frontal','camF',' MP']].forEach(([id,l,k,u])=>{const x=num(id);if(x!==null)chk(x>=R[k],l+': '+String(x).replace('.',',')+u+' (mínimo '+String(R[k]).replace('.',',')+u+')')});
+  // Bateria: 7.000 mAh OU 8 horas de uso declaradas pelo fabricante
+  const b=num('bat'),h=num('hor'),mil=x=>x.toLocaleString('pt-BR');
+  if(b!==null||h!==null){
+   if(b!==null&&b>=R.bat)chk(true,'Bateria: '+mil(b)+' mAh (mínimo '+mil(R.bat)+' mAh ou '+R.horas+' h de uso)');
+   else if(h!==null&&h>=R.horas)chk(true,'Bateria: '+String(h).replace('.',',')+' h de uso declaradas (mínimo '+R.horas+' h ou '+mil(R.bat)+' mAh)');
+   else if(b!==null&&h!==null)chk(false,'Bateria: '+mil(b)+' mAh e '+String(h).replace('.',',')+' h de uso (precisa de '+mil(R.bat)+' mAh ou '+R.horas+' h)');
+   else if(b!==null)chk('at','Bateria: '+mil(b)+' mAh, abaixo de '+mil(R.bat)+'. Ainda serve se o fabricante declarar '+R.horas+' h de uso ou mais: preencha a autonomia');
+   else chk('at','Autonomia: '+String(h).replace('.',',')+' h, abaixo de '+R.horas+'. Ainda serve se a bateria tiver '+mil(R.bat)+' mAh ou mais: preencha a bateria');
+  }
+ }
+ const g=num('gar');if(g!==null)chk(g>=R.gar,'Garantia: '+g+' meses (mínimo '+R.gar+')');
+ if(!out.length){$('veredito').innerHTML='';return}
+ const falha=out.some(x=>x[0]===false),aten=out.some(x=>x[0]==='at');
+ const tot=CF[tipo].length-(tipo==='tablet'?1:0),pre=out.length+(tipo!=='tablet'&&!/^Core i|^Ryzen/.test(v('proc'))?1:0);
+ $('veredito').innerHTML=`<p class="vt" style="color:var(--${falha?'red':aten?'warn':'ok'})">${falha?'Não serve':aten?'Serve, mas com risco':pre<tot?'Até aqui, serve':'Serve'}</p>`+out.map(([ok,t])=>`<div>${ok===true?'✓':ok==='at'?'!':'✗'} ${esc(t)}</div>`).join('')+(pre<tot&&!falha?'<p class="spec">Preencha os outros campos para ter a resposta completa.</p>':'')+'<p class="spec"><b>A minuta também exige:</b> '+esc(LEMBRETE[tipo])+'</p>';
+}
+
+// ===== LEITURA DO LINK OU DO TEXTO DO ANÚNCIO =====
+function textoDe(raw){
+ let t=raw.trim();
+ if(/^https?:\/\//i.test(t)){try{const u=new URL(t.split(/\s/)[0]);const ps=['q','k','query','text','search'].map(k=>u.searchParams.get(k)).filter(Boolean);t=decodeURIComponent(u.pathname)+' '+ps.join(' ')+' '+t.split(/\s/).slice(1).join(' ')}catch(e){}t=t.replace(/[-_/+]/g,' ')}
+ return ' '+t.toLowerCase().replace(/[™®©]/g,'').replace(/\s+/g,' ')+' ';
+}
+function genIntel(n){return n.length>=5?+n.slice(0,2):(n[0]==='1'?+n.slice(0,2):+n[0])}
+function ler(){
+ const raw=$('cola').value;if(!raw.trim())return;
+ const t=textoDe(raw),a={},ach=[];
+ // tipo
+ let nt=/tablet|ipad|\bpad\b|galaxy tab|\btab\b/.test(t)?'tablet':/notebook|laptop|chromebook|vivobook|ideapad|inspiron|galaxy book|aspire|macbook/.test(t)?'notebook':/all in one|all-in-one|allinone|desktop|computador|\bpc\b|\bcpu\b|thinkcentre|ideacentre|mini pc/.test(t)?'desktop':tipo;
+ if(nt!==tipo){tipo=nt;try{localStorage.setItem('aux-tipo',tipo)}catch(e){}render()}
+ if(raw!==ultimoLido){CF[tipo].forEach(([id])=>{const e=$('c_'+id);if(e)e.value=''});ultimoLido=raw}
+ ach.push('tipo: '+{notebook:'notebook',desktop:'desktop',tablet:'tablet'}[tipo]);
+ let m;
+ if(tipo!=='tablet'){
+  if(/core ultra/.test(t))a.proc='Core Ultra';
+  else if(m=[...t.matchAll(/\bi([3579])(?:\s|-)?(\d{4,5})?[a-z0-9]*/g)].sort((x,y)=>!!y[2]-!!x[2])[0]){a.proc=m[1]==='3'?'Core i3':m[1]==='5'?'Core i5':'Core i7 ou i9';if(m[2])a.ger=genIntel(m[2])}
+  else if(m=t.match(/ryzen\s*ai\s*max|ryzen\s*(?:ai\s*)?([3579])/)){a.proc=!m[1]?'Ryzen 7 ou 9':m[1]==='3'?'Ryzen 3':m[1]==='5'?'Ryzen 5':'Ryzen 7 ou 9';const sr=serieRyzen(t);if(sr)a.ger=sr}
+  else if(/\bm[1-5]\b|apple m/.test(t)&&tipo==='notebook')a.proc='Apple M';
+  else if(/celeron|pentium|athlon|\bn100\b|\bn4020\b|\bn4500\b|\bn200\b/.test(t))a.proc='Celeron, Pentium ou Athlon';
+  else if(/(?<!(?:dual|quad|hexa|octa)[\s-]*)\bcore\s*[357]\s*\d{3}[a-z]{0,2}\b/.test(t))a.proc='Core 3/5/7 (sem i)';
+  if(!a.ger&&(m=t.match(/(\d{1,2})\s*(?:ª|a|º|o)?\s*(?:ger\b|geração|geracao|gen\b)/)))a.ger=+m[1];
+  if(m=t.match(/(\d{1,3})\s*gb\s*(?:de\s*)?(?:ram|memória|memoria|ddr\d|lpddr\d*x?)/)||t.match(/(?:ram|memória|memoria)\s*(?:de\s*)?(\d{1,3})\s*gb/))a.ram=+m[1];
+  else{const g=[...t.matchAll(/\b(4|8|12|16|24|32|64)\s*gb\b/g)];if(g.length)a.ram=+g[0][1]}
+  if(m=t.match(/(?:ssd|nvme)\s*(?:m\.?2\s*)?(?:de\s*)?(\d{3,4}|[12])\s*(gb|tb|g\b)/)||t.match(/(\d{3,4}|[12])\s*(gb|tb)\s*(?:de\s*)?(?:ssd|nvme)/)){a.arm='SSD';a.cap=m[2]==='tb'?+m[1]*1000:+m[1]}
+  else if(/emmc/.test(t))a.arm='eMMC';
+  else if(m=t.match(/\b(?:hd|hdd)\s*(?:de\s*)?(\d{3,4}|[12])\s*(gb|tb)/)){a.arm='HD (disco)';a.cap=m[2]==='tb'?+m[1]*1000:+m[1]}
+  if(/full hd|\bfhd\b|1920|wuxga|\b2k\b|qhd|retina|2\.?5k|\b4k\b/.test(t))a.res=tipo==='desktop'?'Full HD ou maior':'Full HD ou maior';
+  else if(/1366|tela hd\b|\bhd\)|\bhd led\b|\bhd antirreflexo/.test(t))a.res=tipo==='desktop'?'Menor que Full HD':'HD (1366×768)';
+ }else{
+  if(/octa|8 núcleos|8 nucleos|8 cores/.test(t))a.nuc=8;else if(m=t.match(/(\d{1,2})\s*(?:núcleos|nucleos|cores)/))a.nuc=+m[1];
+  if(m=t.match(/(\d{1,2})\s*gb\s*\+\s*\d{1,2}\s*gb/))a.ram=+m[1];
+  else if(m=t.match(/(\d{1,2})\s*gb\s*(?:de\s*)?(?:ram|memória|memoria)/)||t.match(/(?:ram|memória|memoria)\s*(?:de\s*)?(\d{1,2})\s*gb/))a.ram=+m[1];
+  const caps=[...t.matchAll(/(\d{2,4}|1)\s*(gb|tb)\b/g)].map(x=>x[2]==='tb'?+x[1]*1000:+x[1]).filter(x=>x>=32);
+  if(caps.length)a.cap=Math.max(...caps);
+  const mp=[...t.matchAll(/(\d{1,3})\s*mp\b/g)].map(x=>+x[1]);
+  if(mp.length>1){a.camT=Math.max(...mp);a.camF=Math.min(...mp)}else if(mp.length===1)a.camT=mp[0];
+  if(m=t.match(/(\d{1,2}[.]?\d{3})\s*mah/))a.bat=+m[1].replace('.','');
+  if(m=t.match(/(\d{1,2})\s*(?:h|hs|horas)\s*(?:de\s*)?(?:uso|bateria|autonomia|reprodução|reproducao|vídeo|video|navegação|navegacao)/)||t.match(/(?:autonomia|bateria)\s*:?\s*(?:de\s*)?(?:até\s*|ate\s*)?(\d{1,2})\s*(?:h|hs|horas)\b/))a.hor=+m[1];
+ }
+ if(m=t.match(/\b(1[0-9]|2[0-9])\s(\d)\s(?:pol|polegadas|full|fhd|hd|led|ips|wuxga|tela)/)){const v=+(m[1]+'.'+m[2]);if(v>=7&&v<=40)a.tela=v}
+ else if(m=t.match(/(\d{1,2}(?:[.,]\d{1,2})?)\s*(?:"|''|”|″|pol\b|pol\.|polegadas|inch|pulgadas)/)){const v=+m[1].replace(',','.');if(v>=7&&v<=40)a.tela=v}
+ else if(m=t.match(/tela\s*(?:de\s*)?(\d{1,2}(?:[.,]\d{1,2})?)/)){const v=+m[1].replace(',','.');if(v>=7&&v<=40)a.tela=v}
+ if(tipo==='desktop'){
+  // "4 USB (2 USB 3.0)", "2x USB 2.0 2x USB 3.2". Ignora números de Wi-Fi 6, Bluetooth 5.0, HDMI 2.1 etc.
+  // Cada contagem pode ter tipo (USB-C, USB-A, Tipo C) e versão (3.0, 3.2, 2.0). Sem tipo nem versão, é o total.
+  const us=[...t.matchAll(/(?<![\d.])(?<!(?:wi.?fi|bluetooth|hdmi|gen)\s*)(\d{1,2})\s*(?:x\s*)?(?:portas?\s*)?usb\b[\s-]*(?:(?:tipo|type)\s*)?(?:([ac])\b\s*)?(?:(\d)(?:[.,]\d)?)?/g)].map(x=>({n:+x[1],tp:x[2]||null,v:x[3]?+x[3]:null}));
+  const sv=us.filter(x=>!x.tp&&x.v===null),cv=us.filter(x=>x.tp||x.v!==null),soma=l=>l.reduce((s,x)=>s+x.n,0);
+  if(us.length)a.usb=Math.max(sv.length?sv[0].n:0,soma(cv));
+  if(cv.some(x=>x.v!==null))a.usb3=soma(cv.filter(x=>x.v>=3));
+ }
+ if(m=t.match(/garantia\s*(?:de\s*)?(\d{1,2})\s*(meses|mes|ano|anos)/))a.gar=/ano/.test(m[2])?+m[1]*12:+m[1];
+ if(tipo==='notebook'&&/webcam|câmera|camera|720p|1080p/.test(t))a.cam='Sim, 720p ou melhor';
+ const nomesC={proc:'processador',ger:'geração/série',ram:'RAM',arm:'tipo de armazenamento',cap:'armazenamento',tela:'tela',res:'resolução',cam:'webcam',gar:'garantia',usb:'portas USB',nuc:'núcleos',camT:'câmera traseira',camF:'câmera frontal',bat:'bateria',hor:'autonomia (horas)',usb3:'portas USB 3.0'};
+ for(const [k,v] of Object.entries(a)){const e=$('c_'+k);if(!e)continue;e.value=v;if(e.value!==String(v)&&e.tagName==='SELECT')continue;ach.push(nomesC[k]+': '+(k==='tela'?String(v).replace('.',',')+'"':v))}
+ const falt=CF[tipo].map(c=>c[0]).filter(k=>!(k in a)&&!(k==='hor'&&a.bat>=REGRAS.tablet.bat)&&!(k==='bat'&&a.hor>=REGRAS.tablet.horas)&&!(k==='ger'&&a.proc&&!/^Core i|^Ryzen/.test(a.proc)));
+ const soLink=/^https?:\/\//i.test(raw.trim())&&raw.trim().split(/\s/).length===1;
+ $('lido').innerHTML='<b>Encontrei</b> '+esc(ach.join(' · '))+(falt.length?'. <b>Não achei:</b> '+esc(falt.map(k=>nomesC[k]).join(', '))+'. Preencha esses campos abaixo'+(soLink?' ou cole também o título e a ficha técnica do anúncio. O site não consegue abrir a página da loja, então lê só o que está escrito no próprio link.':'.'):'.');
+ conferir();
+}
+$('ler').addEventListener('click',ler);
+$('compartilhar').addEventListener('click',async()=>{
+ const txt='Achei um site que mostra notebooks, desktops e tablets que cumprem as regras do auxílio de R$ 5.000 da SEEDUC/DEGASE, com links para comparar preços:';
+ const url=location.href.split('#')[0];
+ const wa='https://wa.me/?text='+encodeURIComponent(txt+' '+url);
+ if(!navigator.share){window.open(wa,'_blank','noopener');return}
+ try{await navigator.share({title:document.title,text:txt,url})}catch(e){if(e.name!=='AbortError')location.href=wa}
+});
+$('cola').addEventListener('paste',()=>setTimeout(ler,0));
+
+document.querySelectorAll('.tipos button').forEach(b=>b.addEventListener('click',()=>{tipo=b.dataset.t;try{localStorage.setItem('aux-tipo',tipo)}catch(e){}render()}));
+['cpu','ram','ssd','tela','max'].forEach(id=>$(id).addEventListener('change',render));
+$('maxv').addEventListener('input',render);
+$('max').addEventListener('change',()=>{if($('max').value==='x')$('maxv').focus()});
+$('lista').addEventListener('click',async e=>{const b=e.target.closest('.cp');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.c);b.textContent='Copiado'}catch(x){b.textContent=b.dataset.c}setTimeout(()=>b.textContent='Copiar',1500)});
+$('ccampos').addEventListener('input',conferir);$('ccampos').addEventListener('change',conferir);
+render();
+}
+</script>
+</body>
+</html>
