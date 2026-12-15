@@ -168,4 +168,19 @@ for (const [txt, tot, u3] of [['1x USB-C, 2x USB-A 3.0, 2x USB 2.0', '5', '2'], 
 t('1 porta no singular', () => assert.match(confTipo('desktop', {usb: '1'}), /USB: 1 porta \(/));
 t('texto sobre vermelho legível no modo escuro', () => { assert.match(html, /--on-red:light-dark\(#fff,#10191e\)/); assert.match(html, /\.tab\{[^}]*color:var\(--on-red\)/); assert.match(html, /\.ler\{[^}]*color:var\(--on-red\)/); });
 t('prévia do WhatsApp com imagem e endereço', () => { assert.match(html, /og:image" content="https:\/\/rogefisica-commits\.github\.io\/auxilio-tecnologico\/og\.png"/); assert.match(html, /og:url/); });
+
+// Garantia que o anúncio não informa
+const nbOk = {proc: 'Core i5', ger: '13', ram: '8', arm: 'SSD', cap: '512', tela: '15.6', res: 'Full HD ou maior', cam: 'Sim, 720p ou melhor'};
+t('sem garantia, o resto certo dá Serve com observação', () => {
+  const v = confTipo('notebook', nbOk);
+  assert.match(v, /<p class="vt"[^>]*>Serve</); assert.match(v, /ℹ Garantia: o anúncio não informa/); assert.doesNotMatch(v, /Preencha os outros/);
+});
+t('garantia preenchida com 3 meses continua Não serve', () => assert.match(confTipo('notebook', {...nbOk, gar: '3'}), /Não serve/));
+t('garantia preenchida não mostra a observação', () => assert.doesNotMatch(confTipo('notebook', {...nbOk, gar: '12'}), /não informa/));
+t('anúncio sem garantia não lista garantia em Não achei', () => {
+  cola('Notebook Lenovo IdeaPad Slim 3i Core i5-13420H 8GB SSD 512GB 15,3" WUXGA webcam');
+  assert.doesNotMatch(els.lido.innerHTML, /Não achei:[^.]*garantia/);
+});
+for (const [txt, esp] of [['12 meses de garantia', '12'], ['Garantia: 1 ano', '12'], ['1 ano de garantia do fabricante', '12'], ['garantia de um ano', '12'], ['Garantia 3 meses', '3']])
+  t('lê garantia: ' + txt, () => { cola('Notebook Core i5-1335U 8GB SSD 512GB 15,6" Full HD ' + txt); assert.equal(fake('c_gar').value, esp); });
 console.log(process.exitCode ? 'Há falhas' : `OK ${n} testes`);

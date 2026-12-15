@@ -335,11 +335,14 @@ function conferir(){
    else chk('at','Autonomia: '+String(h).replace('.',',')+' h, abaixo de '+R.horas+'. Ainda serve se a bateria tiver '+mil(R.bat)+' mAh ou mais: preencha a bateria');
   }
  }
+ // A garantia quase nunca aparece no anúncio: em branco, não trava o veredito e vira só uma observação.
+ const nreq=out.length;
  const g=num('gar');if(g!==null)chk(g>=R.gar,'Garantia: '+g+' meses (mínimo '+R.gar+')');
+ else if(out.length)out.push(['info','Garantia: o anúncio não informa. Aparelho novo de marca vendido por loja no Brasil costuma ter '+R.gar+' meses de garantia do fabricante. Cuidado com importados e "versão global" de marketplace, que podem não ter garantia no Brasil. Confirme na página do produto ou com o vendedor antes de comprar.']);
  if(!out.length){$('veredito').innerHTML='';return}
  const falha=out.some(x=>x[0]===false),aten=out.some(x=>x[0]==='at');
- const tot=CF[tipo].length-(tipo==='tablet'?1:0),pre=out.length+(tipo!=='tablet'&&!/^Core i|^Ryzen/.test(v('proc'))?1:0);
- $('veredito').innerHTML=`<p class="vt" style="color:var(--${falha?'red':aten?'warn':'ok'})">${falha?'Não serve':aten?'Serve, mas com risco':pre<tot?'Até aqui, serve':'Serve'}</p>`+out.map(([ok,t])=>`<div>${ok===true?'✓':ok==='at'?'!':'✗'} ${esc(t)}</div>`).join('')+(pre<tot&&!falha?'<p class="spec">Preencha os outros campos para ter a resposta completa.</p>':'')+'<p class="spec"><b>A minuta também exige:</b> '+esc(LEMBRETE[tipo])+'</p>';
+ const tot=CF[tipo].length-1-(tipo==='tablet'?1:0),pre=nreq+(tipo!=='tablet'&&!/^Core i|^Ryzen/.test(v('proc'))?1:0);
+ $('veredito').innerHTML=`<p class="vt" style="color:var(--${falha?'red':aten?'warn':'ok'})">${falha?'Não serve':aten?'Serve, mas com risco':pre<tot?'Até aqui, serve':'Serve'}</p>`+out.map(([ok,t])=>`<div>${ok===true?'✓':ok==='at'?'!':ok==='info'?'ℹ':'✗'} ${esc(t)}</div>`).join('')+(pre<tot&&!falha?'<p class="spec">Preencha os outros campos para ter a resposta completa.</p>':'')+'<p class="spec"><b>A minuta também exige:</b> '+esc(LEMBRETE[tipo])+'</p>';
 }
 
 // ===== LEITURA DO LINK OU DO TEXTO DO ANÚNCIO =====
@@ -395,11 +398,11 @@ function ler(){
   if(us.length)a.usb=Math.max(sv.length?sv[0].n:0,soma(cv));
   if(cv.some(x=>x.v!==null))a.usb3=soma(cv.filter(x=>x.v>=3));
  }
- if(m=t.match(/garantia\s*(?:de\s*)?(\d{1,2})\s*(meses|mes|ano|anos)/))a.gar=/ano/.test(m[2])?+m[1]*12:+m[1];
+ if(m=t.match(/garantia\s*:?\s*(?:de\s*)?(\d{1,2}|um)\s*(meses|mês|mes|ano|anos)\b/)||t.match(/\b(\d{1,2}|um)\s*(meses|mês|mes|ano|anos)\s*(?:de\s*)?garantia/))a.gar=(m[1]==='um'?1:+m[1])*(/ano/.test(m[2])?12:1);
  if(tipo==='notebook'&&/webcam|câmera|camera|720p|1080p/.test(t))a.cam='Sim, 720p ou melhor';
  const nomesC={proc:'processador',ger:'geração/série',ram:'RAM',arm:'tipo de armazenamento',cap:'armazenamento',tela:'tela',res:'resolução',cam:'webcam',gar:'garantia',usb:'portas USB',nuc:'núcleos',camT:'câmera traseira',camF:'câmera frontal',bat:'bateria',hor:'autonomia (horas)',usb3:'portas USB 3.0'};
  for(const [k,v] of Object.entries(a)){const e=$('c_'+k);if(!e)continue;e.value=v;if(e.value!==String(v)&&e.tagName==='SELECT')continue;ach.push(nomesC[k]+': '+(k==='tela'?String(v).replace('.',',')+'"':v))}
- const falt=CF[tipo].map(c=>c[0]).filter(k=>!(k in a)&&!(k==='hor'&&a.bat>=REGRAS.tablet.bat)&&!(k==='bat'&&a.hor>=REGRAS.tablet.horas)&&!(k==='ger'&&a.proc&&!/^Core i|^Ryzen/.test(a.proc)));
+ const falt=CF[tipo].map(c=>c[0]).filter(k=>!(k in a)&&k!=='gar'&&!(k==='hor'&&a.bat>=REGRAS.tablet.bat)&&!(k==='bat'&&a.hor>=REGRAS.tablet.horas)&&!(k==='ger'&&a.proc&&!/^Core i|^Ryzen/.test(a.proc)));
  const soLink=/^https?:\/\//i.test(raw.trim())&&raw.trim().split(/\s/).length===1;
  $('lido').innerHTML='<b>Encontrei</b> '+esc(ach.join(' · '))+(falt.length?'. <b>Não achei:</b> '+esc(falt.map(k=>nomesC[k]).join(', '))+'. Preencha esses campos abaixo'+(soLink?' ou cole também o título e a ficha técnica do anúncio. O site não consegue abrir a página da loja, então lê só o que está escrito no próprio link.':'.'):'.');
  conferir();

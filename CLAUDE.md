@@ -16,7 +16,8 @@ Site gratuito, feito pelo professor Rogério Santos, para os colegas da rede est
   - Notebook: i3/Ryzen 3 de geração com suporte, 8 GB RAM, SSD 256 GB, tela de 14" ou mais Full HD, Wi-Fi ac, webcam 720p, garantia de 12 meses.
   - Desktop: i3/Ryzen 3, 8 GB, SSD 256 GB, monitor Full HD de 21,5" ou mais, 4 USB (2 USB 3.0), teclado ABNT ou ABNT2 e mouse, garantia de 12 meses.
   - Tablet: tela de 10,5" ou mais, 8 núcleos, 6 GB de RAM física (RAM virtual não conta), 128 GB, câmera traseira de 8 MP e frontal de 5 MP, 7.000 mAh ou 8 h, USB-C, garantia de 12 meses.
-  - Itens que o site não confere campo a campo (Wi-Fi, Bluetooth, portas, teclado ABNT ou ABNT2, bivolt, RJ-45, sistema com suporte) aparecem no `LEMBRETE` no fim do veredito. No desktop o Wi-Fi e o RJ-45 podem ser por adaptador e não se exige Bluetooth.
+  - Garantia: quase nenhum anúncio informa. Em branco, não trava o veredito nem entra em "Não achei"; aparece uma observação (ℹ) avisando que aparelho novo de marca vendido no Brasil costuma ter 12 meses e que importados de marketplace podem não ter. Preenchida com menos de 12 meses, reprova.
+- Itens que o site não confere campo a campo (Wi-Fi, Bluetooth, portas, teclado ABNT ou ABNT2, bivolt, RJ-45, sistema com suporte) aparecem no `LEMBRETE` no fim do veredito. No desktop o Wi-Fi e o RJ-45 podem ser por adaptador e não se exige Bluetooth.
 - Nota fiscal no nome do servidor, comprovação em 60 dias, compras desde 01/01/2026 valem.
 
 ## Como o site funciona
