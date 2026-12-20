@@ -94,6 +94,7 @@ select,input{display:block;width:100%;min-height:44px;margin-top:4px;padding:0 1
 .cod{font-size:13px;color:var(--mut);margin-left:6px}
 .cp{min-height:32px;padding:0 10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:13px;cursor:pointer}
 .vazio{padding:20px 0;color:var(--mut)}
+.semp{margin:22px 0 0;padding-bottom:6px;border-bottom:2px solid var(--line);font-size:16px}
 .livre{background:var(--pan);padding:16px;margin-top:20px}
 .livre p{margin:0 0 8px}
 @media(max-width:560px){.item{grid-template-columns:1fr}.preco{text-align:start}}
@@ -192,11 +193,11 @@ const M=[
 {k:'notebook',n:'Lenovo IdeaPad Slim 5 (14")',cod:'83NJ0002BR',c:'Ryzen AI 5 330',cn:5,r:16,s:512,t:14,x:'WUXGA (1920×1200)',p:null,l:'',st:'ok'},
 {k:'notebook',n:'Positivo Vision R15M',cod:'',q:'Positivo Vision R15M Ryzen 5 5625U 16GB 512GB',c:'Ryzen 5 5625U',cn:5,r:16,s:512,t:15.6,x:'Full HD',p:2800,l:'média de preços',st:'ok'},
 // ---------- DESKTOPS ----------
-{k:'desktop',n:'All-in-one Ital i5 23,8"',cod:'',q:'All in One Ital Intel Core i5 8GB SSD 256GB 23,8 Full HD',c:'Core i5 (geração não informada)',cn:5,r:8,s:256,t:23.8,x:'Full HD',p:3501,l:'Magalu',st:'at',o:'O anúncio não diz a geração do i5. Só compre se for 10ª geração ou mais nova.'},
+{k:'desktop',n:'All-in-one Ital i5 23,8"',cod:'',q:'All in One Ital Intel Core i5 8GB SSD 256GB 23,8 Full HD',c:'Core i5 (geração não informada)',cn:5,r:8,s:256,t:23.8,x:'Full HD',p:3501,l:'Magalu',st:'at',o:'O anúncio não diz a geração do i5. Confira na ficha se é uma geração ainda vendida e com suporte do fabricante.'},
 {k:'desktop',n:'All-in-one Concórdia i5-12400 23,8"',cod:'',q:'All In One Concórdia Core i5 12400 8GB SSD 256gb 23.8',c:'Core i5-12400',cn:5,r:8,s:256,t:23.8,x:'Full HD',p:4221,l:'KaBuM',st:'ok',o:'Pode vir sem sistema. Instale Linux (grátis) ou Windows.'},
-{k:'desktop',n:'All-in-one AOC i5 23,8" 8 GB',cod:'',q:'Computador All In One AOC 23.8 Intel i5 8GB SSD 512GB Windows 11',c:'Core i5 (geração não informada)',cn:5,r:8,s:512,t:23.8,x:'Full HD',p:4332,l:'Buscapé',st:'at',o:'Confira a geração do i5 na ficha: precisa ser 10ª ou mais nova.'},
+{k:'desktop',n:'All-in-one AOC i5 23,8" 8 GB',cod:'',q:'Computador All In One AOC 23.8 Intel i5 8GB SSD 512GB Windows 11',c:'Core i5 (geração não informada)',cn:5,r:8,s:512,t:23.8,x:'Full HD',p:4332,l:'Buscapé',st:'at',o:'O anúncio não diz a geração do i5. Confira na ficha se é uma geração ainda vendida e com suporte do fabricante.'},
 {k:'desktop',n:'All-in-one AOC i5 12ª geração 16 GB',cod:'',q:'Computador AOC All In One I5 12 Ger 23.8 16gb 512g SSD Windows 11',c:'Core i5 12ª geração',cn:5,r:16,s:512,t:23.8,x:'Full HD',p:4420,l:'Zoom',st:'ok'},
-{k:'desktop',n:'Lenovo ThinkCentre neo 30s Gen 5 (sem monitor)',cod:'13DJ000BBO',c:'Core i5-13420H',cn:5,r:8,s:256,t:0,x:'',p:4535,l:'Magalu',st:'at',o:'Vem sem monitor e sem Windows. Some um monitor Full HD de 21,5" ou mais; o Linux gratuito serve.'},
+{k:'desktop',n:'Lenovo ThinkCentre neo 30s Gen 5 (sem monitor)',cod:'13DJ000BBO',c:'Confira o processador na ficha',cn:3,r:8,s:256,t:0,x:'',p:4535,l:'Magalu',st:'at',o:'Não achamos a ficha oficial deste código. A Lenovo vende esta linha com Core i5-13420H, i7-13620H ou i3-1315U, todos de 13ª geração: confira qual vem neste. Vem sem monitor e sem Windows. Some um monitor Full HD de 21,5" ou mais; o Linux gratuito serve.'},
 {k:'desktop',n:'Lenovo ThinkCentre neo 50s Gen 5 (sem monitor)',cod:'13EJ0007BO',c:'Core i5-14400',cn:5,r:8,s:256,t:0,x:'',p:5570,l:'Magalu',st:'at',o:'Vem sem monitor. Some um monitor Full HD de 21,5" ou mais.'},
 {k:'desktop',n:'Lenovo IdeaCentre AIO 24IRH9',cod:'F0HN011KBO',c:'Core i5-13420H',cn:5,r:8,s:512,t:23.8,x:'Full HD',p:5847,l:'Magalu',st:'ok'},
 {k:'desktop',n:'Dell 24 All-in-one EC24250',cod:'AIO-i1303-M10',c:'Core i5 13ª geração',cn:5,r:8,s:512,t:23.8,x:'Full HD',p:6399,l:'Amazon',st:'ok'},
@@ -212,7 +213,7 @@ const M=[
 {k:'tablet',n:'Xiaomi Redmi Pad 2 Pro',ct:8,cf:8,b:12000,cod:'',q:'Xiaomi Redmi Pad 2 Pro 256GB 8GB RAM',c:'8 núcleos (Snapdragon 7s Gen 4)',cn:5,r:8,s:256,t:12.1,x:'',p:2412,l:'Magalu',st:'ok'},
 {k:'tablet',n:'Samsung Galaxy Tab S10 FE + S Pen',ct:13,cf:12,b:8000,bt:'5.3',cod:'',q:'Samsung Galaxy Tab S10 FE 8GB 128GB S Pen WiFi',c:'8 núcleos (Exynos 1580)',cn:5,r:8,s:128,t:10.9,x:'',p:2882,l:'Magalu',st:'ok'},
 {k:'tablet',n:'Samsung Galaxy Tab S9 FE+ 12,4"',ct:8,cf:12,b:10090,bt:'5.3',cod:'SM-X610N',c:'8 núcleos (Exynos 1380)',cn:5,r:8,s:128,t:12.4,x:'',p:3275,l:'Extra',st:'ok'},
-{k:'tablet',n:'Apple iPad 11ª geração (A16, 128 GB)',ct:12,cf:12,b:null,h:10,bt:'5.3',cod:'',q:'Apple iPad 11 geração chip A16 Wi-Fi 128GB',c:'A16 (5 núcleos)',cn:5,r:6,s:128,t:11,x:'',p:3743,l:'Magalu',st:'at',o:'O decreto pede 8 núcleos "ou arquitetura equivalente". O A16 tem 5 núcleos e é forte, mas a aceitação depende da análise.'},
+{k:'tablet',n:'Apple iPad 11ª geração (A16, 128 GB)',ct:12,cf:12,b:null,h:10,bt:'5.3',cod:'',q:'Apple iPad 11 geração chip A16 Wi-Fi 128GB',c:'A16 (5 núcleos)',cn:5,r:6,s:128,t:11,x:'',p:3743,l:'Magalu',st:'at',o:'Atenção: o decreto pede processador com no mínimo 8 núcleos "ou arquitetura equivalente". O A16 tem 5 núcleos. Se ele conta como arquitetura equivalente, quem decide é o órgão, na análise da prestação de contas. Não há garantia de aceitação.'},
 {k:'tablet',n:'Samsung Galaxy Tab S10 FE+ 5G 13,1"',ct:13,cf:12,b:10090,bt:'5.3',cod:'',q:'Samsung Galaxy Tab S10 FE+ 5G 128GB 8GB',c:'8 núcleos (Exynos 1580)',cn:5,r:8,s:128,t:13.1,x:'',p:4797,l:'Magalu',st:'ok'}
 ];
 const NAO={
@@ -274,14 +275,18 @@ function render(){
  preencheFiltros();
  const f={cpu:+$('cpu').value,ram:+$('ram').value,ssd:+$('ssd').value,tela:+$('tela').value,max:$('max').value==='x'?(+$('maxv').value||99999):+$('max').value};
  $('lmaxv').hidden=$('max').value!=='x';
- const r=M.filter(m=>m.k===tipo&&m.cn>=f.cpu&&m.r>=f.ram&&m.s>=f.ssd&&(m.t===0||m.t>=f.tela)&&(m.p===null||m.p<=f.max)).sort((a,b)=>(a.p??1e9)-(b.p??1e9));
- $('tit').textContent=nomes[tipo]+' que servem';
- $('cont').textContent=r.length+(r.length===1?' modelo':' modelos')+', do mais barato ao mais caro';
- $('lista').innerHTML=r.length?r.map(m=>`<div class="item"><div><h3>${esc(m.n)}</h3>
+ // Modelos sem preço de referência não entram no limite de valor: ficam num bloco à parte, para conferir o preço nas lojas.
+ const ok=M.filter(m=>m.k===tipo&&m.cn>=f.cpu&&m.r>=f.ram&&m.s>=f.ssd&&(m.t===0||m.t>=f.tela));
+ const r=ok.filter(m=>m.p!==null&&m.p<=f.max).sort((a,b)=>a.p-b.p),sp=ok.filter(m=>m.p===null);
+ const card=m=>`<div class="item"><div><h3>${esc(m.n)}</h3>
 <div class="spec">${esc(m.c)} · ${m.r} GB RAM · ${m.s>=1000?'1 TB':m.s+' GB'}${m.t?' · tela '+String(m.t).replace('.',',')+'"':''}${m.x?' '+esc(m.x):''}${m.ct?' · câmeras '+m.ct+' + '+m.cf+' MP · bateria '+(m.b?m.b.toLocaleString('pt-BR')+' mAh':'até '+m.h+' h de uso'):''}</div>
 <span class="selo ${m.st==='ok'?'ok':'at'}">${m.st==='ok'?'Cumpre o decreto':'Cumpre com cuidado'}</span>${m.cod?` <span class="cod">Código: <b>${esc(m.cod)}</b> <button class="cp" data-c="${esc(m.cod)}">Copiar</button></span>`:''}${m.o?`<p class="obs">${esc(m.o)}</p>`:''}</div>
 <div class="preco">${m.p?brl(m.p):'—'}<small>${m.p?'referência, '+esc(m.l):'sem preço de referência'}</small></div>
-<div class="lojas">${links(qq(m))}</div></div>`).join(''):'<p class="vazio">Nenhum modelo da lista combina com essas escolhas. Afrouxe algum filtro ou use a busca livre abaixo.</p>';
+<div class="lojas">${links(qq(m))}</div></div>`;
+ $('tit').textContent=nomes[tipo]+' que servem';
+ $('cont').textContent=r.length+(r.length===1?' modelo':' modelos')+(f.max<99999?' até '+brl(f.max):'')+', do mais barato ao mais caro'+(sp.length?' (e '+sp.length+' sem preço, no fim)':'');
+ $('lista').innerHTML=(r.length?r.map(card).join(''):'<p class="vazio">Nenhum modelo com preço de referência combina com essas escolhas. Afrouxe algum filtro ou use a busca livre abaixo.</p>')
+  +(sp.length?`<h3 class="semp">Sem preço de referência (${sp.length}): confira o preço nas lojas</h3>`+sp.map(card).join(''):'');
  const parts={notebook:['notebook'],desktop:['computador all in one'],tablet:['tablet']}[tipo];
  if(f.cpu===5)parts.push(tipo==='tablet'?'':'i5');if(f.cpu===7)parts.push(tipo==='tablet'?'':'i7');
  parts.push((f.ram||REGRAS[tipo].ram)+'GB');
@@ -306,12 +311,12 @@ function campos(){
 const LEMBRETE={notebook: 'Wi-Fi ac ou melhor e Bluetooth; pelo menos 2 portas USB, uma delas USB 3.0 ou melhor; saída de vídeo HDMI, DisplayPort ou USB-C; porta de áudio combinada (fone e microfone) ou equivalente; microfone e alto-falantes; teclado em português ABNT ou ABNT2 e touchpad; carregador bivolt (110 a 240 V); sistema operacional com suporte vigente. Quase todo notebook atual tem.', desktop: 'Wi-Fi ac ou melhor (pode ser por adaptador); porta de rede RJ-45 (pode ser por adaptador); saída de vídeo HDMI, DisplayPort ou USB-C; saída de fone e entrada de microfone; teclado em português ABNT ou ABNT2 e mouse; sistema operacional com suporte vigente. Monitor anunciado como 22" tem área visível de 21,5" e serve.', tablet: 'tela sensível ao toque; processador em linha de fabricação ou com suporte ativo; Wi-Fi ac ou melhor e Bluetooth 5.0 ou melhor; porta USB-C (ou equivalente) para dados e carga; microfone e alto-falantes; sistema com suporte vigente e atualizações de segurança em dia.'};
 function conferir(){
  const v=id=>{const e=$('c_'+id);return e?e.value.replace(',','.'):''};
- const R=REGRAS[tipo],out=[];
+ const R=REGRAS[tipo],out=[];let crit=false;
  const chk=(ok,txt)=>out.push([ok,txt]);
  const num=id=>v(id)===''?null:+v(id);
  if(tipo!=='tablet'){
   const p=v('proc');
-  if(p){const bom=/i3|i5|i7|Ultra|sem i|Ryzen|Apple/.test(p);chk(bom,bom?'Processador: '+p:'Processador '+p+' fica abaixo de i3/Ryzen 3');
+  if(p){crit=/^Core i|^Ryzen/.test(p)&&num('ger')!==null;const bom=/i3|i5|i7|Ultra|sem i|Ryzen|Apple/.test(p);chk(bom,bom?'Processador: '+p:'Processador '+p+' fica abaixo de i3/Ryzen 3');
    const g0=num('ger'),g=g0!==null&&/^Core i/.test(p)&&g0>=1000?genIntel(String(Math.round(g0))):g0;if(/^Core i/.test(p)&&g!==null&&g>=100)chk('at','Não entendi a geração: use o número da geração (ex.: 12 para i5-1235U)');
    else if(/^Core i/.test(p)&&g!==null)chk(g>=10?true:g>=8?'at':false,g>=10?'Geração '+g+'ª: ainda tem suporte':g>=8?'Geração '+g+'ª: antiga, pode ser questionada':'Geração '+g+'ª: não é mais vendida nem tem suporte');
    else if(/^Ryzen/.test(p)&&g!==null&&g>=10&&g<100)chk('at','Não entendi a série do Ryzen: use 5000 para Ryzen 5 5500U, ou o número do modelo novo (ex.: 220, 330)');
@@ -341,6 +346,8 @@ function conferir(){
  const nreq=out.length;
  const g=num('gar');if(g!==null)chk(g>=R.gar,'Garantia: '+g+' meses (mínimo '+R.gar+')');
  else if(out.length)out.push(['info','Garantia: o anúncio não informa. Aparelho novo de marca vendido por loja no Brasil costuma ter '+R.gar+' meses de garantia do fabricante. Cuidado com importados e "versão global" de marketplace, que podem não ter garantia no Brasil. Confirme na página do produto ou com o vendedor antes de comprar.']);
+ // Corte de geração: critério prático do site, não número do decreto (o Anexo Único só pede geração comercializada ou com suporte ativo).
+ if(crit)out.push(['info','Geração: o decreto não fixa uma geração mínima. Ele pede processador "de geração ainda comercializada ou com suporte ativo". Como critério prático, o site considera seguros os Intel da 10ª geração em diante e os Ryzen da série 4000 em diante; trata como dúvida a 8ª e a 9ª geração e a série 3000; e os mais antigos como fora de linha. Na dúvida, confira se o fabricante ainda dá suporte.']);
  if(!out.length){$('veredito').innerHTML='';return}
  const falha=out.some(x=>x[0]===false),aten=out.some(x=>x[0]==='at');
  const tot=CF[tipo].length-1-(tipo==='tablet'?1:0),pre=nreq+(tipo!=='tablet'&&!/^Core i|^Ryzen/.test(v('proc'))?1:0);

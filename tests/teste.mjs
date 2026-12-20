@@ -183,4 +183,21 @@ t('anúncio sem garantia não lista garantia em Não achei', () => {
 });
 for (const [txt, esp] of [['12 meses de garantia', '12'], ['Garantia: 1 ano', '12'], ['1 ano de garantia do fabricante', '12'], ['garantia de um ano', '12'], ['Garantia 3 meses', '3']])
   t('lê garantia: ' + txt, () => { cola('Notebook Core i5-1335U 8GB SSD 512GB 15,6" Full HD ' + txt); assert.equal(fake('c_gar').value, esp); });
+
+// Correções de dez/2026 (geração, ThinkCentre, iPad, modelos sem preço)
+t('nenhum cartão exige 10ª geração', () => assert.doesNotMatch(html, /10ª geração ou mais nova|precisa ser 10ª/));
+t('verificador explica que a geração é critério do site', () => assert.match(conf({proc: 'Core i5', ger: '12'}), /o decreto não fixa uma geração mínima/));
+t('critério da geração não aparece sem geração', () => assert.doesNotMatch(conf({proc: 'Core i5', ram: '8'}), /não fixa uma geração/));
+t('ThinkCentre 13DJ000BBO sem processador inventado', () => { const m = T.M.find(x => x.cod === '13DJ000BBO'); assert.equal(m.c, 'Confira o processador na ficha'); assert.equal(m.st, 'at'); });
+t('iPad A16 depende da análise do órgão', () => { const m = T.M.find(x => /A16/.test(x.n)); assert.equal(m.st, 'at'); assert.match(m.o, /quem decide é o órgão/); });
+const listaCom = (max, maxv = '') => { T.setTipo('notebook'); els.max.value = max; fake('maxv').value = maxv; T.render(); const h = els.lista.innerHTML; const i = h.indexOf('class="semp"'); return {antes: i < 0 ? h : h.slice(0, i), depois: i < 0 ? '' : h.slice(i), cont: els.cont.textContent}; };
+for (const [max, maxv] of [['3000', ''], ['x', '2900'], ['5000', ''], ['99999', '']]) t('sem preço fica no bloco à parte: ' + max + maxv, () => {
+  const {antes, depois, cont} = listaCom(max, maxv);
+  for (const cod of ['X1504VA-NJ1746', 'A15-51M-54E6', '83NJ0002BR']) { assert.ok(!antes.includes(cod), cod + ' antes do bloco'); assert.ok(depois.includes(cod), cod + ' no bloco'); }
+  assert.match(depois, /Sem preço de referência \(3\)/);
+  const n = (antes.match(/class="item"/g) || []).length; assert.match(cont, new RegExp('^' + n + ' modelos?'));
+  const lim = max === 'x' ? +maxv : +max; for (const [, v] of antes.matchAll(/class="preco">R\$\s?([\d.]+)/g)) assert.ok(+v.replace('.', '') <= lim, v + ' passa do limite');
+});
+t('R$ 3.000 mostra só os baratos e conta certo', () => { const {cont} = listaCom('3000'); assert.match(cont, /^3 modelos até R\$\s?3\.000.*\(e 3 sem preço, no fim\)/); });
+els.max.value = '5000';
 console.log(process.exitCode ? 'Há falhas' : `OK ${n} testes`);
